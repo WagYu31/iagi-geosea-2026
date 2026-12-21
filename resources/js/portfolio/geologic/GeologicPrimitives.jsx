@@ -18,7 +18,8 @@ export const GEOLOGIC_STRATA = [
     { id: 'timeline', depth: 1650, label: 'CHRONOSTRATIGRAPHY', code: '-1,650m', accent: '#f59e0b', nav: 'Timeline' },
     { id: 'speakers', depth: 2400, label: 'KEYNOTE FAULT ZONE', code: '-2,400m', accent: '#fbbf24', nav: 'Speakers' },
     { id: 'schedule', depth: 3200, label: 'EXPEDITION SCHEDULE', code: '-3,200m', accent: '#2dd4bf', nav: 'Schedule' },
-    { id: 'resources', depth: 4050, label: 'FIELD ARCHIVE & ALLIANCE', code: '-4,050m', accent: '#34d399', nav: 'Resources' },
+    { id: 'documentation', depth: 3600, label: 'EVENT DOCUMENTATION', code: '-3,600m', accent: '#fbbf24', nav: 'Gallery' },
+    { id: 'resources', depth: 4150, label: 'FIELD ARCHIVE & ALLIANCE', code: '-4,150m', accent: '#34d399', nav: 'Resources' },
     { id: 'basecamp', depth: 5200, label: 'BASECAMP YOGYAKARTA', code: '-5,200m', accent: '#f59e0b', nav: 'Venue & FAQ' },
 ];
 

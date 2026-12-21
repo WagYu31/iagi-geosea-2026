@@ -49,6 +49,7 @@ import {
     BasecampAndFaqStratum,
 } from './GeologicSections';
 import { ScrollMaskManifesto, ZoomParallaxExpedition } from './GeologicShowpieceMotion';
+import GeologicDocumentationSection from './GeologicDocumentationSection';
 
 const geologicTheme = createTheme({
     palette: {
@@ -69,6 +70,7 @@ const NAV_LINKS = [
     { id: 'timeline', label: 'Timeline' },
     { id: 'speakers', label: 'Speakers' },
     { id: 'schedule', label: 'Schedule' },
+    { id: 'documentation', label: 'Gallery' },
     { id: 'resources', label: 'Resources' },
     { id: 'basecamp', label: 'Venue & FAQ' },
 ];
@@ -975,6 +977,9 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
 
                 <StrataDivider />
                 <ExpeditionScheduleStratum settings={settings} />
+
+                <StrataDivider warm />
+                <GeologicDocumentationSection />
 
                 <StrataDivider flip />
                 <ResourcesAndSponsorsStratum settings={settings} />
