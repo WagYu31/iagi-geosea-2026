@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Head } from '@inertiajs/react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 import {
@@ -29,7 +29,7 @@ import QrCode2RoundedIcon from '@mui/icons-material/QrCode2Rounded';
 
 import './geologic.css';
 import { navigateTo } from '../inertiaShim';
-import GeologicTerrainCanvas from './GeologicTerrainCanvas';
+const GeologicTerrainCanvas = lazy(() => import('./GeologicTerrainCanvas'));
 import {
     GEOLOGIC_STRATA,
     SpotlightCard,
@@ -107,6 +107,23 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [activeStratumIndex, setActiveStratumIndex] = useState(0);
+    const [terrainReady, setTerrainReady] = useState(false);
+
+    // Defer loading Three.js (514 kB) until after Hero paints so initial load feels instant
+    useEffect(() => {
+        let idleId = null;
+        let timerId = null;
+        const enable = () => setTerrainReady(true);
+        if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+            idleId = window.requestIdleCallback(enable, { timeout: 600 });
+        } else {
+            timerId = setTimeout(enable, 220);
+        }
+        return () => {
+            if (idleId !== null && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+            if (timerId !== null) clearTimeout(timerId);
+        };
+    }, []);
 
     const scrollProgressRef = useRef(0);
     const heroRef = useRef(null);
@@ -253,8 +270,12 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                 {/* 1. Native CSS Scroll-Driven Top Progress Bar */}
                 <div className="geo-scroll-progress" aria-hidden="true" />
 
-                {/* 2. Fixed Interactive Three.js 3D Geologic Terrain WebGL Canvas */}
-                <GeologicTerrainCanvas scrollProgressRef={scrollProgressRef} />
+                {/* 2. Deferred Interactive Three.js 3D Geologic Terrain WebGL Canvas */}
+                {terrainReady && (
+                    <Suspense fallback={null}>
+                        <GeologicTerrainCanvas scrollProgressRef={scrollProgressRef} />
+                    </Suspense>
+                )}
 
                 {/* 3. Interactive Floating Stratigraphic Depth HUD (Desktop right rail) */}
                 <StrataDepthHUD scrollProgress={scrollYProgress} activeStratumIndex={activeStratumIndex} />
@@ -276,7 +297,7 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                 >
                     <Container maxWidth="xl" sx={{ pointerEvents: 'auto' }}>
                         <Box
-                            className="geo-glass"
+                            className="geo-glass-nav"
                             sx={{
                                 px: { xs: 1.8, md: 2.6 },
                                 py: scrolled ? 0.9 : 1.25,
@@ -538,23 +559,22 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                             }}
                         />
 
-                        {/* Atmospheric Sunlight & Caldera Thermal Glow behind Merapi summit */}
+                        {/* Atmospheric Sunlight & Caldera Thermal Glow behind Merapi summit (zero GPU blur filter) */}
                         <Box
                             className="geo-summit-plume"
                             sx={{
                                 position: 'absolute',
-                                top: '12%',
-                                left: '46%',
-                                width: '36vw',
-                                height: '28vh',
+                                top: '6%',
+                                left: '40%',
+                                width: '44vw',
+                                height: '38vh',
                                 borderRadius: '50%',
                                 background:
-                                    'radial-gradient(ellipse at center, rgba(251, 191, 36, 0.22) 0%, rgba(16, 185, 129, 0.14) 42%, transparent 72%)',
-                                filter: 'blur(38px)',
+                                    'radial-gradient(ellipse at center, rgba(251, 191, 36, 0.20) 0%, rgba(16, 185, 129, 0.12) 40%, transparent 72%)',
                             }}
                         />
 
-                        {/* Volumetric Drifting Mountain Mist Layers (Soft organic clouds across slopes) */}
+                        {/* Volumetric Drifting Mountain Mist Layers (Soft radial gradients — zero filter blur passes) */}
                         <motion.div
                             style={{
                                 position: 'absolute',
@@ -567,26 +587,24 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                                 className="geo-mist-layer-a"
                                 sx={{
                                     position: 'absolute',
-                                    top: '18%',
+                                    top: '14%',
                                     left: '-12%',
                                     right: '-12%',
-                                    height: '42%',
+                                    height: '48%',
                                     background:
-                                        'radial-gradient(ellipse 46% 52% at 32% 48%, rgba(209, 250, 229, 0.20) 0%, transparent 72%), radial-gradient(ellipse 42% 46% at 68% 40%, rgba(167, 243, 208, 0.16) 0%, transparent 70%)',
-                                    filter: 'blur(42px)',
+                                        'radial-gradient(ellipse 46% 52% at 32% 48%, rgba(209, 250, 229, 0.16) 0%, transparent 72%), radial-gradient(ellipse 42% 46% at 68% 40%, rgba(167, 243, 208, 0.13) 0%, transparent 70%)',
                                 }}
                             />
                             <Box
                                 className="geo-mist-layer-b"
                                 sx={{
                                     position: 'absolute',
-                                    bottom: '6%',
+                                    bottom: '2%',
                                     left: '-14%',
                                     right: '-14%',
-                                    height: '44%',
+                                    height: '50%',
                                     background:
-                                        'radial-gradient(ellipse 52% 48% at 55% 65%, rgba(16, 185, 129, 0.22) 0%, transparent 72%), radial-gradient(ellipse 38% 44% at 22% 72%, rgba(209, 250, 229, 0.14) 0%, transparent 70%)',
-                                    filter: 'blur(52px)',
+                                        'radial-gradient(ellipse 52% 48% at 55% 65%, rgba(16, 185, 129, 0.18) 0%, transparent 72%), radial-gradient(ellipse 38% 44% at 22% 72%, rgba(209, 250, 229, 0.12) 0%, transparent 70%)',
                                 }}
                             />
                         </motion.div>

@@ -460,7 +460,7 @@ export function CorePillarsStratum({ settings }) {
     const active = CORE_PILLARS[activeIdx];
 
     return (
-        <Box id="pillars" component="section" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
+        <Box id="pillars" component="section" className="geo-section-lazy" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
             <Container maxWidth="lg">
                 <DepthReveal sx={{ mb: 5 }}>
                     <SectionStratumBadge depthLabel="DEPTH -900M" stratumName="CORE LITHOSPHERE" accent="#10b981" />
@@ -988,10 +988,9 @@ export function SpeakersFaultStratum({ settings }) {
                                                             height: 22,
                                                             fontSize: '0.62rem',
                                                             fontWeight: 800,
-                                                            bgcolor: 'rgba(3, 13, 11, 0.86)',
+                                                            bgcolor: 'rgba(3, 13, 11, 0.9)',
                                                             color: badgeColor,
                                                             border: `1px solid ${badgeColor}88`,
-                                                            backdropFilter: 'blur(8px)',
                                                         }}
                                                     />
                                                 </Stack>
@@ -1115,7 +1114,7 @@ export function ExpeditionScheduleStratum({ settings }) {
     const partnerEvent = settings?.partners?.[0];
 
     return (
-        <Box id="schedule" component="section" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
+        <Box id="schedule" component="section" className="geo-section-lazy" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
             <Container maxWidth="lg">
                 <DepthReveal sx={{ textAlign: 'center', mb: 5 }}>
                     <SectionStratumBadge depthLabel="DEPTH -3,200M" stratumName="EXPEDITION SCHEDULE" accent="#2dd4bf" />
@@ -1337,7 +1336,7 @@ export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMo
     const row2 = sponsors.slice(half);
 
     return (
-        <Box id="resources" component="section" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
+        <Box id="resources" component="section" className="geo-section-lazy" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
             <Container maxWidth="lg">
                 {/* Field Archive / Resources */}
                 <DepthReveal sx={{ mb: 5 }}>
@@ -1449,7 +1448,7 @@ export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMo
                                     }}
                                 >
                                     <Box sx={{ bgcolor: '#ffffff', p: 1.2, borderRadius: '12px', height: 54, display: 'flex', alignItems: 'center' }}>
-                                        <Box component="img" src={sp.logo} alt={sp.name} loading="lazy" sx={{ height: 34, width: 'auto', maxWidth: 130, objectFit: 'contain' }} />
+                                        <Box component="img" src={sp.logo} alt={sp.name} decoding="async" sx={{ height: 34, width: 'auto', maxWidth: 130, objectFit: 'contain' }} />
                                     </Box>
                                     <Box sx={{ textAlign: 'left' }}>
                                         <Typography className="geologic-mono" sx={{ fontSize: '0.62rem', color: '#fbbf24', fontWeight: 700 }}>
@@ -1499,7 +1498,7 @@ export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMo
                                         component="img"
                                         src={sp.logo}
                                         alt={sp.name}
-                                        loading="lazy"
+                                        decoding="async"
                                         sx={{ maxHeight: 40, maxWidth: 126, objectFit: 'contain' }}
                                     />
                                 </Box>
@@ -1523,7 +1522,7 @@ export function BasecampAndFaqStratum({ settings }) {
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.071712251235!2d110.40312379999999!3d-7.7822215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59e82583c5f9%3A0x8decbfc296a4eef2!2sRoyal%20Ambarrukmo%20Yogyakarta!5e0!3m2!1sid!2sid!4v1770202344114!5m2!1sid!2sid';
 
     return (
-        <Box id="basecamp" component="section" sx={{ position: 'relative', zIndex: 2, pt: { xs: 8, md: 12 }, pb: 8 }}>
+        <Box id="basecamp" component="section" className="geo-section-lazy" sx={{ position: 'relative', zIndex: 2, pt: { xs: 8, md: 12 }, pb: 8 }}>
             <Container maxWidth="lg">
                 {/* FAQ & Venue Grid */}
                 <DepthReveal sx={{ textAlign: 'center', mb: 6 }}>
