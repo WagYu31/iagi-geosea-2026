@@ -391,8 +391,8 @@ export const DEMO_AUTHOR_SUBMISSIONS = [
 
 export const DEMO_ANNOUNCEMENT = {
     active: false,
-    title: 'Welcome to PIT IAGI - GEOSEA XIX 2026 Demo Portal',
-    content: 'You are viewing the Author Dashboard in interactive portfolio demo mode.',
+    title: 'Welcome to 55th PIT IAGI – GEOSEA XIX 2026 Portal',
+    content: 'Welcome to the 55th PIT IAGI – GEOSEA XIX 2026 Author Dashboard.',
     updated_at: '2026-11-01',
 };
 

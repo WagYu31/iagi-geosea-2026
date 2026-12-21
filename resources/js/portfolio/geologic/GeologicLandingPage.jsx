@@ -205,7 +205,7 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
     return (
         <ThemeProvider theme={geologicTheme}>
             <CssBaseline />
-            <Head title="55TH PIT IAGI - GEOSEA XIX 2026 | Geologic Interactive Experience" />
+            <Head title="55TH PIT IAGI - GEOSEA XIX 2026 | International Geological Conference" />
 
             <Box className="geologic-root geo-topo-grid">
                 {/* 0. Initial 5-Column Staggered Geological Strata Opening Curtain */}

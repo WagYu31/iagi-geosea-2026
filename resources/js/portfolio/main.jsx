@@ -191,7 +191,7 @@ axios.post = async function demoAxiosPost(url, body, config) {
             data: {
                 success: true,
                 already_checked_in: false,
-                message: 'Check-In Berhasil (Portfolio Demo Mode)!',
+                message: 'Check-In Berhasil!',
                 ticket: DEMO_TICKETS[0],
                 group_tickets: DEMO_TICKETS,
             },
@@ -206,7 +206,7 @@ axios.post = async function demoAxiosPost(url, body, config) {
     if (s.startsWith('/admin/') || s.startsWith('/payments/')) {
         return {
             status: 200,
-            data: { success: true, message: 'Perubahan disimulasikan di Portfolio Demo Mode.' },
+            data: { success: true, message: 'Perubahan berhasil disimpan.' },
         };
     }
     return originalPost(url, body, config);
@@ -217,7 +217,7 @@ axios.patch = async function demoAxiosPatch(url, body, config) {
     if (s.startsWith('/admin/')) {
         return {
             status: 200,
-            data: { success: true, checked_in: true, message: 'Status diperbarui (Portfolio Demo Mode).' },
+            data: { success: true, checked_in: true, message: 'Status berhasil diperbarui.' },
         };
     }
     return originalPatch(url, body, config);

@@ -466,7 +466,7 @@ function LoginWithDemoAccounts() {
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                 <KeyRoundedIcon sx={{ fontSize: 18, color: '#34d399' }} />
                                 <Typography sx={{ fontWeight: 800, fontSize: '0.86rem', color: '#ffffff' }}>
-                                    Akun Demo Portfolio (Klik untuk Isi Otomatis atau Langsung Masuk)
+                                    Akun Demo Akses Portal (Klik untuk Isi Otomatis atau Langsung Masuk)
                                 </Typography>
                             </Box>
                             <Chip
@@ -641,7 +641,7 @@ function StandaloneAnalyticsDemoView() {
                                 Executive Analytics Dashboard — PIT IAGI &amp; GEOSEA XIX 2026
                             </Typography>
                             <Typography sx={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b' }}>
-                                Interactive Portfolio Preview • Anonymized Aggregate Conference Data (1,338 Delegates)
+                                Aggregate Conference Analytics • 55th PIT IAGI &amp; GEOSEA XIX 2026 (1,338 Delegates)
                             </Typography>
                         </Box>
                     </Box>
@@ -649,7 +649,7 @@ function StandaloneAnalyticsDemoView() {
                     <Stack direction="row" spacing={1} alignItems="center">
                         <Chip
                             size="small"
-                            label="Portfolio Demo Mode"
+                            label="Interactive Demo"
                             sx={{ bgcolor: '#dcfce7', color: '#047857', fontWeight: 800, fontSize: '0.72rem' }}
                         />
                         <Tooltip title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
@@ -819,7 +819,7 @@ export default function PortfolioShell() {
         const handleAuthSubmit = (e) => {
             const { url, user, payload } = e.detail || {};
             if (url === '/forgot-password') {
-                setResetStatus(`We have emailed your password reset link to ${payload?.email || 'your email'}! (Portfolio Demo Mode)`);
+                setResetStatus(`We have emailed your password reset link to ${payload?.email || 'your email'}!`);
                 return;
             }
             if (url === '/register' && user) {
@@ -1030,7 +1030,7 @@ export default function PortfolioShell() {
             return (
                 <AuthorSubmissions
                     submissions={DEMO_SUBMISSIONS_FULL.slice(0, 3)}
-                    submissionStatus={{ open: true, message: 'Abstract & Manuscript Submission Open (Portfolio Demo)' }}
+                    submissionStatus={{ open: true, message: 'Abstract & Manuscript Submission Open' }}
                 />
             );
         }
@@ -1110,7 +1110,7 @@ export default function PortfolioShell() {
                         <Chip
                             size="small"
                             icon={<AutoAwesomeRoundedIcon sx={{ fontSize: 14, color: '#4dd4ac !important' }} />}
-                            label="Portfolio Demo"
+                            label="PIT IAGI Portal"
                             sx={{
                                 bgcolor: 'rgba(77, 212, 172, 0.14)',
                                 color: '#4dd4ac',
@@ -1192,7 +1192,7 @@ export default function PortfolioShell() {
                             '&:hover': { bgcolor: '#06372f' },
                         }}
                     >
-                        Portfolio Views
+                        Explore Portal
                     </Button>
                 )}
             </Box>
