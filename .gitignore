@@ -19,6 +19,8 @@ yarn-error.log
 
 # Build artifacts
 /build
+/dist-vercel
+/.vercel-public
 /public/mix-manifest.json
 
 # OS files

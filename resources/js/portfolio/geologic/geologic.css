@@ -1,0 +1,254 @@
+/* ============================================================================
+   GEOLOGIC STRATA DESIGN SYSTEM — 55th PIT IAGI & GEOSEA XIX 2026
+   Cohesive Volcanic Basalt + Tectonic Emerald + Geothermal Amber
+   Built with Modern Web Guidance (CSS Scroll-Driven Animations + Reduced Motion)
+   ============================================================================ */
+
+.geologic-root {
+    --geo-obsidian: #030d0b;
+    --geo-basalt: #061713;
+    --geo-slate: #0b231d;
+    --geo-emerald: #10b981;
+    --geo-emerald-bright: #34d399;
+    --geo-cyan: #2dd4bf;
+    --geo-amber: #f59e0b;
+    --geo-amber-bright: #fbbf24;
+    --geo-border: rgba(52, 211, 153, 0.16);
+    --geo-border-strong: rgba(52, 211, 153, 0.34);
+    --geo-text: #f0fdf9;
+    --geo-muted: #94b8ad;
+
+    background-color: var(--geo-obsidian);
+    color: var(--geo-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    position: relative;
+}
+
+.geologic-display {
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    letter-spacing: -0.03em;
+}
+
+.geologic-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Native CSS Scroll-Driven Top Progress Bar (Modern Web Guidance) */
+.geo-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 1250;
+    pointer-events: none;
+    background: linear-gradient(90deg, #10b981 0%, #2dd4bf 45%, #f59e0b 85%, #fbbf24 100%);
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.75);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--geo-scroll-fallback, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        @keyframes geo-grow-progress {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .geo-scroll-progress {
+            animation: geo-grow-progress auto linear;
+            animation-timeline: scroll(root block);
+        }
+    }
+}
+
+/* Subtle topographic contour pattern overlay */
+.geo-topo-grid {
+    background-image:
+        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.06) 0%, transparent 48%),
+        linear-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Infinite Sponsor Marquee — opt-in motion + WCAG 2.2.2 Pause support */
+@keyframes geo-marquee-left {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes geo-marquee-right {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.geo-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 16px;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .geo-marquee-left {
+        animation: geo-marquee-left 44s linear infinite;
+    }
+
+    .geo-marquee-right {
+        animation: geo-marquee-right 50s linear infinite;
+    }
+
+    .geo-marquee-track:hover,
+    .geo-marquee-track.is-paused {
+        animation-play-state: paused;
+    }
+}
+
+/* Subtle pulsing tectonic beacon (well under 3 flashes/sec WCAG 2.3.1) */
+@keyframes geo-seismic-pulse {
+    0%,
+    100% {
+        opacity: 0.95;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(1.22);
+    }
+}
+
+.geo-beacon {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #34d399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .geo-beacon:not(.is-paused) {
+        animation: geo-seismic-pulse 2.4s ease-in-out infinite;
+    }
+}
+
+/* Living Mount Merapi Hero: slow cinematic drone breathing & drifting volcanic mist */
+@keyframes geo-mountain-breathe {
+    0%,
+    100% {
+        transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.095) translate3d(-0.6%, -0.8%, 0);
+    }
+}
+
+@keyframes geo-mist-drift-slow {
+    0% {
+        transform: translate3d(-6%, 0, 0) scale(1.05);
+        opacity: 0.34;
+    }
+    50% {
+        transform: translate3d(5%, -2%, 0) scale(1.1);
+        opacity: 0.56;
+    }
+    100% {
+        transform: translate3d(-6%, 0, 0) scale(1.05);
+        opacity: 0.34;
+    }
+}
+
+@keyframes geo-mist-drift-counter {
+    0% {
+        transform: translate3d(6%, 1%, 0) scale(1.06);
+        opacity: 0.24;
+    }
+    50% {
+        transform: translate3d(-5%, -2%, 0) scale(1.12);
+        opacity: 0.44;
+    }
+    100% {
+        transform: translate3d(6%, 1%, 0) scale(1.06);
+        opacity: 0.24;
+    }
+}
+
+@keyframes geo-summit-plume {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.38;
+    }
+    50% {
+        transform: translate3d(18px, -24px, 0) scale(1.16);
+        opacity: 0.62;
+    }
+}
+
+.geo-mountain-living {
+    transform: scale(1.05);
+    will-change: transform;
+}
+
+.geo-mist-layer-a,
+.geo-mist-layer-b,
+.geo-summit-plume {
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .geo-mountain-living {
+        animation: geo-mountain-breathe 26s ease-in-out infinite;
+    }
+
+    .geo-mist-layer-a {
+        animation: geo-mist-drift-slow 24s ease-in-out infinite;
+    }
+
+    .geo-mist-layer-b {
+        animation: geo-mist-drift-counter 31s ease-in-out infinite;
+    }
+
+    .geo-summit-plume {
+        animation: geo-summit-plume 14s ease-in-out infinite;
+    }
+}
+
+/* View Transitions API Reduced Motion Guard (Modern Web Guidance) */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Glassmorphic Obsidian Surface */
+.geo-glass {
+    background: linear-gradient(155deg, rgba(10, 32, 27, 0.78) 0%, rgba(4, 15, 13, 0.88) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.geo-glass-amber {
+    background: linear-gradient(155deg, rgba(36, 24, 9, 0.72) 0%, rgba(12, 16, 14, 0.88) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(251, 191, 36, 0.24);
+}

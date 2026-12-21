@@ -2,9 +2,15 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
+    "engines": {
+        "node": "22.x"
+    },
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "dev:porto": "node scripts/prepare-vercel-public.mjs && vite --config vite.vercel.config.js --port 5175",
+        "build:vercel": "node scripts/prepare-vercel-public.mjs && vite build --config vite.vercel.config.js",
+        "preview:porto": "vite preview --config vite.vercel.config.js --port 4173"
     },
     "devDependencies": {
         "@headlessui/react": "^2.0.0",
@@ -39,6 +45,7 @@
         "qrcode.react": "^4.2.0",
         "react-countdown": "^2.3.6",
         "react-draggable": "^4.5.0",
-        "react-quill-new": "^3.8.3"
+        "react-quill-new": "^3.8.3",
+        "three": "^0.187.0"
     }
 }

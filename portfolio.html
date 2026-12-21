@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+            name="description"
+            content="55th Annual Convention of Indonesian Association of Geologists (IAGI) and GEOSEA XIX 2026 — Interactive Web Platform Portfolio Showcase."
+        />
+        <title>55TH PIT IAGI - GEOSEA XIX 2026 | International Geological Conference</title>
+
+        <!-- Favicon & PWA -->
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+        <link rel="apple-touch-icon" sizes="512x512" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#ffffff" />
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        />
+    </head>
+    <body class="font-sans antialiased">
+        <div id="app">
+            <style>
+                .app-splash {
+                    position: fixed;
+                    inset: 0;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    background: linear-gradient(135deg, #094d42 0%, #0a3d35 40%, #062e28 100%);
+                    color: #ffffff;
+                    font-family: Inter, system-ui, -apple-system, sans-serif;
+                    text-align: center;
+                    padding: 24px;
+                }
+                .app-splash-logo {
+                    width: 72px;
+                    height: 72px;
+                    border-radius: 50%;
+                    background: #ffffff;
+                    padding: 7px;
+                    margin-bottom: 16px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                }
+                .app-splash-title {
+                    font-size: 1.45rem;
+                    font-weight: 800;
+                    color: #4dd4ac;
+                    margin: 0 0 6px;
+                }
+                .app-splash-sub {
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.72);
+                    letter-spacing: 0.14em;
+                    text-transform: uppercase;
+                }
+            </style>
+            <div class="app-splash">
+                <img src="/favicon.webp" alt="Logo" class="app-splash-logo" />
+                <h1 class="app-splash-title">55ᵀᴴ PIT IAGI - GEOSEA XIX 2026</h1>
+                <p class="app-splash-sub">Loading Interactive Showcase...</p>
+            </div>
+        </div>
+        <script type="module" src="/resources/js/portfolio/main.jsx"></script>
+    </body>
+</html>
