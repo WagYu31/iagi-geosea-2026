@@ -227,10 +227,12 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    const heroBgUrl =
+    const rawHeroBgUrl =
         settings?.hero_background?.type !== 'video' && settings?.hero_background?.url
             ? settings.hero_background.url
-            : '/images/geologic/merapi_hero.jpg';
+            : '';
+    const isDefaultHeavyMerapi = !rawHeroBgUrl || rawHeroBgUrl.includes('hero_bg_1770235015');
+    const heroBgUrl = isDefaultHeavyMerapi ? '/images/geologic/merapi_hero.webp' : rawHeroBgUrl;
     const heroLogoUrl = settings?.hero_logo?.url || '/favicon.webp';
     const titleLine1 = settings?.hero_text?.title_line1 || '55ᵀᴴ IAGI Annual Scientific Meeting 2026';
     const titleLine2 = settings?.hero_text?.title_line2 || 'GEOSEA XIX Convention & Exhibition';
@@ -559,7 +561,8 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                             opacity: heroBgOpacity,
                             zIndex: 0,
                             pointerEvents: 'none',
-                            backgroundColor: '#030d0b',
+                            background:
+                                'radial-gradient(ellipse 80% 60% at 52% 28%, rgba(16, 68, 54, 0.55) 0%, rgba(5, 22, 18, 0.92) 60%, #030d0b 100%)',
                         }}
                     >
                         <Box
@@ -567,6 +570,7 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                             src={heroBgUrl}
                             alt=""
                             fetchPriority="high"
+                            decoding="sync"
                             className="geo-mountain-living"
                             sx={{
                                 width: '100%',
@@ -726,7 +730,7 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                                         </Typography>
                                     </ClipWipeReveal>
 
-                                    {/* Live Countdown Matrix */}
+                                    {/* Live Countdown Matrix (or Official Edition Telemetry once event has concluded) */}
                                     <Box
                                         component={motion.div}
                                         initial={prefersReduced ? false : { opacity: 0, y: 18 }}
@@ -735,19 +739,27 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                                         sx={{ mb: 3.8 }}
                                     >
                                         <Stack direction="row" spacing={1.2} flexWrap="wrap" sx={{ gap: 1.2 }}>
-                                            {[
-                                                { val: String(countdown.days).padStart(2, '0'), unit: 'DAYS' },
-                                                { val: String(countdown.hours).padStart(2, '0'), unit: 'HOURS' },
-                                                { val: String(countdown.mins).padStart(2, '0'), unit: 'MINS' },
-                                                { val: String(countdown.secs).padStart(2, '0'), unit: 'SECS' },
-                                            ].map((slot) => (
+                                            {(countdown.isLive
+                                                ? [
+                                                      { val: '1,338+', unit: 'DELEGATES', accent: '#34d399' },
+                                                      { val: '224+', unit: 'PAPERS', accent: '#2dd4bf' },
+                                                      { val: '6', unit: 'AFGEO NATIONS', accent: '#fbbf24' },
+                                                      { val: '3–5 NOV', unit: 'YOGYAKARTA', accent: '#10b981' },
+                                                  ]
+                                                : [
+                                                      { val: String(countdown.days).padStart(2, '0'), unit: 'DAYS', accent: '#34d399' },
+                                                      { val: String(countdown.hours).padStart(2, '0'), unit: 'HOURS', accent: '#34d399' },
+                                                      { val: String(countdown.mins).padStart(2, '0'), unit: 'MINS', accent: '#34d399' },
+                                                      { val: String(countdown.secs).padStart(2, '0'), unit: 'SECS', accent: '#34d399' },
+                                                  ]
+                                            ).map((slot) => (
                                                 <Box
                                                     key={slot.unit}
                                                     className="geo-glass"
                                                     sx={{
-                                                        minWidth: { xs: 68, sm: 78 },
+                                                        minWidth: { xs: 72, sm: 92 },
                                                         py: 1.1,
-                                                        px: 1.4,
+                                                        px: 1.5,
                                                         borderRadius: '14px',
                                                         textAlign: 'center',
                                                         borderColor: 'rgba(52, 211, 153, 0.28)',
@@ -755,11 +767,11 @@ export default function GeologicLandingPage({ auth, serverSettings }) {
                                                 >
                                                     <Typography
                                                         className="geologic-mono"
-                                                        sx={{ fontSize: { xs: '1.25rem', sm: '1.5rem' }, fontWeight: 700, color: '#ffffff', lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}
+                                                        sx={{ fontSize: { xs: '1.12rem', sm: '1.35rem' }, fontWeight: 700, color: '#ffffff', lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}
                                                     >
                                                         {slot.val}
                                                     </Typography>
-                                                    <Typography className="geologic-mono" sx={{ fontSize: '0.58rem', color: '#34d399', letterSpacing: '0.1em', mt: 0.3 }}>
+                                                    <Typography className="geologic-mono" sx={{ fontSize: '0.56rem', color: slot.accent, letterSpacing: '0.09em', mt: 0.35 }}>
                                                         {slot.unit}
                                                     </Typography>
                                                 </Box>

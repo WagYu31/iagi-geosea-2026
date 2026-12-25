@@ -521,7 +521,7 @@ export function StrataDepthHUD({ scrollProgress, activeStratumIndex }) {
                 top: '50%',
                 transform: 'translateY(-50%)',
                 zIndex: 1100,
-                display: { xs: 'none', lg: 'flex' },
+                display: { xs: 'none', xl: 'flex' },
                 flexDirection: 'column',
                 alignItems: 'flex-end',
                 gap: 1,

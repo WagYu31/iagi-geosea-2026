@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import {
     Box,
@@ -1371,6 +1371,28 @@ export function ExpeditionScheduleStratum({ settings }) {
    STRATUM 06 — FIELD ARCHIVE (DOWNLOADS) & ALL 33 SPONSORS MARQUEE
    ============================================================================ */
 export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMotion }) {
+    const sectionRef = useRef(null);
+    const [loadLogos, setLoadLogos] = useState(false);
+
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el || typeof IntersectionObserver === 'undefined') {
+            setLoadLogos(true);
+            return;
+        }
+        const obs = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((e) => e.isIntersecting)) {
+                    setLoadLogos(true);
+                    obs.disconnect();
+                }
+            },
+            { rootMargin: '1100px 0px' }
+        );
+        obs.observe(el);
+        return () => obs.disconnect();
+    }, []);
+
     const resources = (settings?.resources || []).filter((r) => r && r.title && r.file_url);
     const sponsors = Array.isArray(settings?.sponsors) && settings.sponsors.length > 0 ? settings.sponsors : DEFAULT_SPONSORS;
     const diamondSponsors = sponsors.filter((s) => String(s.level || s.category || '').toLowerCase().includes('diamond'));
@@ -1379,7 +1401,7 @@ export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMo
     const row2 = sponsors.slice(half);
 
     return (
-        <Box id="resources" component="section" className="geo-section-lazy" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
+        <Box id="resources" ref={sectionRef} component="section" className="geo-section-lazy" sx={{ position: 'relative', zIndex: 2, py: { xs: 8, md: 12 } }}>
             <Container maxWidth="lg">
                 {/* Field Archive / Resources */}
                 <DepthReveal sx={{ mb: 5 }}>
@@ -1491,7 +1513,9 @@ export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMo
                                     }}
                                 >
                                     <Box sx={{ bgcolor: '#ffffff', p: 1.2, borderRadius: '12px', height: 54, display: 'flex', alignItems: 'center' }}>
-                                        <Box component="img" src={sp.logo} alt={sp.name} decoding="async" sx={{ height: 34, width: 'auto', maxWidth: 130, objectFit: 'contain' }} />
+                                        {loadLogos && (
+                                            <Box component="img" src={sp.logo} alt={sp.name} decoding="async" fetchPriority="low" sx={{ height: 34, width: 'auto', maxWidth: 130, objectFit: 'contain' }} />
+                                        )}
                                     </Box>
                                     <Box sx={{ textAlign: 'left' }}>
                                         <Typography className="geologic-mono" sx={{ fontSize: '0.62rem', color: '#fbbf24', fontWeight: 700 }}>
@@ -1537,13 +1561,16 @@ export function ResourcesAndSponsorsStratum({ settings, motionPaused, onToggleMo
                                         boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
                                     }}
                                 >
-                                    <Box
-                                        component="img"
-                                        src={sp.logo}
-                                        alt={sp.name}
-                                        decoding="async"
-                                        sx={{ maxHeight: 40, maxWidth: 126, objectFit: 'contain' }}
-                                    />
+                                    {loadLogos && (
+                                        <Box
+                                            component="img"
+                                            src={sp.logo}
+                                            alt={sp.name}
+                                            decoding="async"
+                                            fetchPriority="low"
+                                            sx={{ maxHeight: 40, maxWidth: 126, objectFit: 'contain' }}
+                                        />
+                                    )}
                                 </Box>
                             ))}
                         </Box>

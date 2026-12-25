@@ -55,6 +55,9 @@
         @foreach(array_unique($preloadPageAssets) as $assetUrl)
             <link rel="modulepreload" as="script" href="{{ $assetUrl }}">
         @endforeach
+        @if($pageComponent === 'LandingPage' && request()->query('theme') !== 'v2' && (($page['props']['serverSettings']['landing_theme'] ?? 'v1') !== 'v2'))
+            <link rel="preload" as="image" type="image/webp" href="/images/geologic/merapi_hero.webp" fetchpriority="high">
+        @endif
 
         <!-- Scripts -->
         @routes
