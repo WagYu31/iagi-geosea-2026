@@ -1208,6 +1208,11 @@ export default function Settings({ settings, submissionSettings, pricing: initia
     };
 
     // Landing Page Settings State
+    const [landingTheme, setLandingTheme] = useState(() => {
+        const val = getSettingValue('landing_theme', 'v1');
+        return val === 'v2' ? 'v2' : 'v1';
+    });
+    const [savingLandingTheme, setSavingLandingTheme] = useState(false);
     const [countdownDate, setCountdownDate] = useState(() => {
         const val = getSettingValue('countdown_target_date', '');
         return val || '2026-11-03T08:00';
@@ -1438,6 +1443,31 @@ export default function Settings({ settings, submissionSettings, pricing: initia
 
     const handleTabChange = (event, newValue) => {
         setTabValue(newValue);
+    };
+
+    // Save Landing Page Theme (V1 Geologic 3D vs V2 Classic Original)
+    const saveLandingTheme = async () => {
+        setSavingLandingTheme(true);
+        try {
+            const response = await axios.post(route('admin.settings.saveLandingTheme'), {
+                landing_theme: landingTheme,
+            });
+            if (response.data.success) {
+                alert(
+                    landingTheme === 'v1'
+                        ? 'Tema V1 (Geologic 3D Interactive) berhasil diaktifkan di halaman utama!'
+                        : 'Tema V2 (Classic Original) berhasil diaktifkan kembali di halaman utama!'
+                );
+                router.reload({ preserveScroll: true });
+            } else {
+                alert('Gagal menyimpan tema: ' + (response.data.error || 'Unknown error'));
+            }
+        } catch (error) {
+            console.error('Save landing theme failed:', error);
+            alert('Gagal menyimpan tema: ' + (error.response?.data?.error || error.message));
+        } finally {
+            setSavingLandingTheme(false);
+        }
     };
 
     // Save Countdown Timer
@@ -2804,6 +2834,175 @@ export default function Settings({ settings, submissionSettings, pricing: initia
                     <TabPanel value={tabValue} index={0}>
                         <Box sx={{ p: 3 }}>
                             <Stack spacing={4}>
+                                {/* Landing Page Theme V1 / V2 Switcher */}
+                                <Card elevation={0} sx={sectionCardSx}>
+                                    <CardContent sx={{ p: 3 }}>
+                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 1.5, mb: 2 }}>
+                                            <Box>
+                                                <Typography variant="h6" sx={sectionTitleSx}>
+                                                    🎨 Tema Landing Page (V1 / V2)
+                                                </Typography>
+                                                <Typography variant="body2" color="text.secondary">
+                                                    Pilih tampilan utama halaman depan website. Anda dapat beralih instan antara Tema V1 (Geologic 3D Baru) dan Tema V2 (Classic Lama) kapan saja tanpa deploy ulang.
+                                                </Typography>
+                                            </Box>
+                                            <Chip
+                                                size="small"
+                                                label={landingTheme === 'v1' ? 'Terpilih: Tema V1 (Geologic 3D)' : 'Terpilih: Tema V2 (Classic Original)'}
+                                                sx={{
+                                                    fontWeight: 700,
+                                                    bgcolor: landingTheme === 'v1' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(59, 130, 246, 0.14)',
+                                                    color: landingTheme === 'v1' ? '#059669' : '#2563eb',
+                                                    border: landingTheme === 'v1' ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(59, 130, 246, 0.35)',
+                                                }}
+                                            />
+                                        </Box>
+
+                                        <Box
+                                            sx={{
+                                                display: 'grid',
+                                                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                                                gap: 2,
+                                                mb: 2.5,
+                                            }}
+                                        >
+                                            {[
+                                                {
+                                                    id: 'v1',
+                                                    badge: 'TEMA V1 • BARU',
+                                                    title: 'Geologic 3D Interactive',
+                                                    desc: 'Desain dark obsidian modern dengan 3D WebGL Gunung Merapi, Scroll Masking, Zoom Parallax, serta Galeri Dokumentasi & Film Resmi 2026.',
+                                                    previewBg: 'linear-gradient(135deg, #030d0b 0%, #09352b 60%, #10b981 100%)',
+                                                    accent: '#10b981',
+                                                },
+                                                {
+                                                    id: 'v2',
+                                                    badge: 'TEMA V2 • ORIGINAL',
+                                                    title: 'Classic Light (Versi Lama)',
+                                                    desc: 'Desain terang klasik versi awal — pilih ini kapan saja untuk langsung mengembalikan tampilan lama apabila klien lebih cocok dengan versi klasik.',
+                                                    previewBg: 'linear-gradient(135deg, #f8fafc 0%, #e6f7f4 55%, #094d42 100%)',
+                                                    accent: '#0d9488',
+                                                },
+                                            ].map((opt) => {
+                                                const selected = landingTheme === opt.id;
+                                                return (
+                                                    <Box
+                                                        key={opt.id}
+                                                        onClick={() => setLandingTheme(opt.id)}
+                                                        sx={{
+                                                            p: 2.2,
+                                                            height: '100%',
+                                                            borderRadius: 2.5,
+                                                            cursor: 'pointer',
+                                                            border: selected
+                                                                ? `2px solid ${opt.accent}`
+                                                                : `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0'}`,
+                                                            bgcolor: selected
+                                                                ? isDark
+                                                                    ? 'rgba(16, 185, 129, 0.12)'
+                                                                    : 'rgba(16, 185, 129, 0.06)'
+                                                                : isDark
+                                                                    ? 'rgba(255,255,255,0.02)'
+                                                                    : '#ffffff',
+                                                            transition: 'all 0.2s ease',
+                                                            display: 'flex',
+                                                            flexDirection: 'column',
+                                                            justifyContent: 'space-between',
+                                                            '&:hover': {
+                                                                borderColor: opt.accent,
+                                                            },
+                                                        }}
+                                                    >
+                                                        <Box>
+                                                            <Box
+                                                                sx={{
+                                                                    height: 54,
+                                                                    borderRadius: 1.8,
+                                                                    background: opt.previewBg,
+                                                                    mb: 1.6,
+                                                                    px: 1.5,
+                                                                    display: 'flex',
+                                                                    alignItems: 'center',
+                                                                    justifyContent: 'space-between',
+                                                                    border: '1px solid rgba(255,255,255,0.12)',
+                                                                }}
+                                                            >
+                                                                <Chip
+                                                                    size="small"
+                                                                    label={opt.badge}
+                                                                    sx={{
+                                                                        height: 22,
+                                                                        fontSize: '0.68rem',
+                                                                        fontWeight: 800,
+                                                                        bgcolor: 'rgba(3, 13, 11, 0.78)',
+                                                                        color: '#ffffff',
+                                                                    }}
+                                                                />
+                                                                {selected && (
+                                                                    <Chip
+                                                                        size="small"
+                                                                        icon={<CheckIcon sx={{ fontSize: '14px !important', color: '#ffffff !important' }} />}
+                                                                        label="DIPILIH"
+                                                                        sx={{
+                                                                            height: 22,
+                                                                            fontSize: '0.68rem',
+                                                                            fontWeight: 800,
+                                                                            bgcolor: opt.accent,
+                                                                            color: '#ffffff',
+                                                                        }}
+                                                                    />
+                                                                )}
+                                                            </Box>
+                                                            <Typography sx={{ fontWeight: 800, fontSize: '1rem', mb: 0.5 }}>
+                                                                {opt.title}
+                                                            </Typography>
+                                                            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.82rem', lineHeight: 1.55, mb: 1.8 }}>
+                                                                {opt.desc}
+                                                            </Typography>
+                                                        </Box>
+
+                                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                                            <Button
+                                                                component="a"
+                                                                href={`/?theme=${opt.id}`}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                size="small"
+                                                                variant="outlined"
+                                                                onClick={(e) => e.stopPropagation()}
+                                                                sx={{
+                                                                    textTransform: 'none',
+                                                                    fontWeight: 700,
+                                                                    fontSize: '0.76rem',
+                                                                    borderRadius: 1.5,
+                                                                    borderColor: opt.accent,
+                                                                    color: opt.accent,
+                                                                }}
+                                                            >
+                                                                Preview {opt.id.toUpperCase()} ↗
+                                                            </Button>
+                                                            <Typography sx={{ fontSize: '0.75rem', fontWeight: 700, color: selected ? opt.accent : 'text.secondary' }}>
+                                                                {selected ? '✓ Siap Diterapkan' : 'Klik untuk pilih'}
+                                                            </Typography>
+                                                        </Box>
+                                                    </Box>
+                                                );
+                                            })}
+                                        </Box>
+
+                                        <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                                            <Button
+                                                variant="contained"
+                                                onClick={saveLandingTheme}
+                                                disabled={savingLandingTheme}
+                                                sx={tealBtnSx}
+                                            >
+                                                {savingLandingTheme ? 'Menyimpan...' : 'Simpan & Terapkan Tema'}
+                                            </Button>
+                                        </Box>
+                                    </CardContent>
+                                </Card>
+
                                 {/* Countdown Timer Section */}
                                 <Card elevation={0} sx={sectionCardSx}>
                                     <CardContent sx={{ p: 3 }}>

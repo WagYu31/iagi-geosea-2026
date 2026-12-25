@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { lazy, Suspense, useMemo } from 'react';
 import { Head } from '@inertiajs/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
 
 import AppAppBar from '../Components/Landing/AppAppBar';
 import Hero from '../Components/Landing/Hero';
@@ -15,6 +16,8 @@ import ProgramSchedule from '../Components/Landing/ProgramSchedule';
 import FAQ from '../Components/Landing/FAQ';
 import Footer from '../Components/Landing/Footer';
 import ScrollReveal from '../Components/Landing/ScrollReveal';
+
+const GeologicLandingPage = lazy(() => import('../Components/LandingGeologic/GeologicLandingPage'));
 
 // Force light-mode theme for the landing page
 const landingTheme = createTheme({
@@ -76,6 +79,40 @@ class SectionErrorBoundary extends React.Component {
 export default function LandingPage({ auth, serverSettings }) {
     const settings = serverSettings || {};
 
+    // Determine active theme: URL ?theme=v1|v2 preview override -> DB setting (default 'v1' Geologic 3D)
+    const activeTheme = useMemo(() => {
+        if (typeof window !== 'undefined') {
+            const qp = new URLSearchParams(window.location.search).get('theme');
+            if (qp === 'v1' || qp === 'v2') return qp;
+        }
+        return settings.landing_theme === 'v2' ? 'v2' : 'v1';
+    }, [settings.landing_theme]);
+
+    if (activeTheme === 'v1') {
+        return (
+            <SectionErrorBoundary>
+                <Suspense
+                    fallback={
+                        <Box
+                            sx={{
+                                minHeight: '100vh',
+                                bgcolor: '#030d0b',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
+                        >
+                            <CircularProgress sx={{ color: '#34d399' }} />
+                        </Box>
+                    }
+                >
+                    <GeologicLandingPage auth={auth} serverSettings={settings} />
+                </Suspense>
+            </SectionErrorBoundary>
+        );
+    }
+
+    // Tema V2 — Classic Light Original
     return (
         <ThemeProvider theme={landingTheme}>
             <Head title="55TH PIT IAGI - GEOSEA XIX 2026 | International Geological Conference">

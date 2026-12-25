@@ -39,6 +39,7 @@
         "qrcode.react": "^4.2.0",
         "react-countdown": "^2.3.6",
         "react-draggable": "^4.5.0",
-        "react-quill-new": "^3.8.3"
+        "react-quill-new": "^3.8.3",
+        "three": "^0.187.0"
     }
 }

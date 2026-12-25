@@ -3,6 +3,12 @@ import laravel from 'laravel-vite-plugin';
 import react from '@vitejs/plugin-react';
 
 import fs from 'fs';
+import crypto from 'node:crypto';
+
+if (typeof crypto.hash !== 'function') {
+    crypto.hash = (algorithm, data, outputEncoding = 'hex') =>
+        crypto.createHash(algorithm).update(data).digest(outputEncoding);
+}
 
 // Plugin to generate version.txt on each build
 function versionPlugin() {
@@ -35,6 +41,7 @@ export default defineConfig({
                 manualChunks: {
                     'vendor-react': ['react', 'react-dom'],
                     'vendor-inertia': ['@inertiajs/react', 'axios'],
+                    'vendor-three': ['three'],
                     'vendor-mui-core': ['@mui/material', '@emotion/react', '@emotion/styled'],
                     'vendor-mui-icons': ['@mui/icons-material'],
                 },

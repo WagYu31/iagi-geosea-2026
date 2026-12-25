@@ -812,6 +812,45 @@ class LandingPageSettingController extends Controller
     }
 
     /**
+     * Save active Landing Page theme version (v1 = Geologic 3D Interactive, v2 = Classic Original)
+     */
+    public function saveLandingTheme(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'landing_theme' => 'required|string|in:v1,v2',
+            ]);
+
+            LandingPageSetting::updateOrCreate(
+                ['key' => 'landing_theme'],
+                [
+                    'value' => $validated['landing_theme'],
+                    'section' => 'landing_page',
+                    'type' => 'text',
+                    'description' => 'Active Landing Page theme (v1 = Geologic 3D Interactive, v2 = Classic Original)',
+                ]
+            );
+
+            Cache::forget('landing-page-settings');
+            if (function_exists('opcache_reset')) {
+                @opcache_reset();
+            }
+
+            return response()->json([
+                'success' => true,
+                'landing_theme' => $validated['landing_theme'],
+                'message' => 'Tema Landing Page berhasil diperbarui!',
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Failed to save landing theme: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
      * Save countdown timer settings (target date, label, and sublabel)
      */
     public function saveCountdownSettings(Request $request)
